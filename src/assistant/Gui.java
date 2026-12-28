@@ -13,7 +13,7 @@ public class Gui {
 
     public static void main(String[] args) {
         window();
-        behaviour();
+        movement();
     }
 
     public static void window() {
@@ -36,11 +36,10 @@ public class Gui {
         return new Point(x, y);
     }
 
-    public static void behaviour() {
+    public static void movement() {
         while (true) {
             try {
-                // ThreadLocalRandom.current().nextInt(2000, 8000)
-                Thread.sleep(1000);
+                Thread.sleep(ThreadLocalRandom.current().nextInt(2000, 8000));
 
                 // Avoid Center
                 Point screenCenter = new Point(
@@ -53,19 +52,25 @@ public class Gui {
 
                 Point destination = new Point();
                 do {
+                    // Random Position
                     destination.x = ThreadLocalRandom.current().nextInt(0, screen.width - frame.getWidth() + 1);
                     destination.y = ThreadLocalRandom.current().nextInt(0, screen.height - frame.getHeight() + 1);
-                } while (destination.x >= screenCenter.x - frame.getWidth()
+                }
+                // Avoid Center for Fps games 
+                while (destination.x >= screenCenter.x - frame.getWidth()
                         && destination.x <= screenCenter.x + frame.getWidth()
                         && destination.y >= screenCenter.y - frame.getHeight()
                         && destination.y <= screenCenter.y + frame.getHeight());
 
                 Point coordinates = frame.getLocation();
                 while (coordinates.x != destination.x || coordinates.y != destination.y) {
+                    // Set coordinates
                     coordinates.x += Integer.compare(destination.x, coordinates.x);
                     coordinates.y += Integer.compare(destination.y, coordinates.y);
                     frame.setLocation(coordinates);
-                    Thread.sleep(1);
+
+                    // Smooth movement
+                    Thread.sleep(10);
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
