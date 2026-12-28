@@ -8,15 +8,17 @@ import java.util.concurrent.ThreadLocalRandom;
 import javax.swing.JFrame;
 
 public class Gui {
+
     static JFrame frame;
+
     public static void main(String[] args) {
         window();
         behaviour();
-    }   
+    }
 
-    public static void window(){
-        frame = new JFrame();   
-        frame.setSize(100, 100);
+    public static void window() {
+        frame = new JFrame();
+        frame.setSize(50, 50);
         frame.setUndecorated(true);
         frame.setAlwaysOnTop(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -24,40 +26,50 @@ public class Gui {
         frame.setVisible(true);
     }
 
-    public static Point randomCoordinate(){
+    public static Point randomCoordinate() {
         Random random = ThreadLocalRandom.current();
         Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
 
         int x = random.nextInt(0, size.width - frame.getWidth());
         int y = random.nextInt(0, size.height - frame.getHeight());
-        
-        return new Point(x,y);
+
+        return new Point(x, y);
     }
 
-    public static void behaviour(){
-        while (true) { 
+    public static void behaviour() {
+        while (true) {
             try {
-                Thread.sleep(ThreadLocalRandom.current().nextInt(2000 , 8000));
-    
-                Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-                Point destination = new Point(
-                    ThreadLocalRandom.current().nextInt(0, screen.width - frame.getWidth()),
-                    ThreadLocalRandom.current().nextInt(0, screen.height - frame.getHeight())
+                // ThreadLocalRandom.current().nextInt(2000, 8000)
+                Thread.sleep(1000);
+
+                // Avoid Center
+                Point screenCenter = new Point(
+                        Toolkit.getDefaultToolkit().getScreenSize().width / 2,
+                        Toolkit.getDefaultToolkit().getScreenSize().height / 2
                 );
 
-                Point coordinates = frame.getLocation();
+                // random location
+                Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
-                while(coordinates.x != destination.x || coordinates.y != destination.y)
-                {
+                Point destination = new Point();
+                do {
+                    destination.x = ThreadLocalRandom.current().nextInt(0, screen.width - frame.getWidth() + 1);
+                    destination.y = ThreadLocalRandom.current().nextInt(0, screen.height - frame.getHeight() + 1);
+                } while (destination.x >= screenCenter.x - frame.getWidth()
+                        && destination.x <= screenCenter.x + frame.getWidth()
+                        && destination.y >= screenCenter.y - frame.getHeight()
+                        && destination.y <= screenCenter.y + frame.getHeight());
+
+                Point coordinates = frame.getLocation();
+                while (coordinates.x != destination.x || coordinates.y != destination.y) {
                     coordinates.x += Integer.compare(destination.x, coordinates.x);
                     coordinates.y += Integer.compare(destination.y, coordinates.y);
                     frame.setLocation(coordinates);
-                    Thread.sleep(5);
+                    Thread.sleep(1);
                 }
-            }
-            catch (InterruptedException e) {
+            } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-            }    
+            }
 
         }
     }
