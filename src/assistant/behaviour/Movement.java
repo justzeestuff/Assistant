@@ -45,7 +45,7 @@ public class Movement {
 
                 Point destination = RandomCoordiante(frame);
                 Point coordinates = frame.getLocation();
-
+                
                 while (coordinates.x != destination.x || coordinates.y != destination.y) {
                     coordinates.x += Integer.compare(destination.x, coordinates.x);
                     coordinates.y += Integer.compare(destination.y, coordinates.y);
